@@ -50,7 +50,7 @@ None.
   roles:
     - role: kpsinghchouhan.developer_roles.virtualbox
       when: ansible_facts['os_family'] == 'Darwin'
-    - role: kpsinghchouhan.developer_roles.hashicorp_vagrant
+    - role: kpsinghchouhan.developer_roles.vagrant
       when: ansible_facts['os_family'] == 'Darwin'
 ```
 

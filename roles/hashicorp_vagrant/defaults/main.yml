@@ -1,5 +1,0 @@
----
-# defaults file for kpsinghchouhan.developer_roles.hashicorp_vagrant
-
-# Package state: 'present' or 'latest'
-hashicorp_vagrant_package_state: present

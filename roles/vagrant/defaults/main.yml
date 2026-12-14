@@ -1,0 +1,5 @@
+---
+# defaults file for kpsinghchouhan.developer_roles.vagrant
+
+# Package state: 'present' or 'latest'
+vagrant_package_state: present
