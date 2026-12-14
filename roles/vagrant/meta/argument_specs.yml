@@ -1,5 +1,5 @@
 ---
-# argument spec file for kpsinghchouhan.developer_roles.hashicorp_vagrant
+# argument spec file for kpsinghchouhan.developer_roles.vagrant
 
 argument_specs:
   main:
@@ -9,7 +9,7 @@ argument_specs:
     author:
       - Krishana Pal Singh Chouhan
     options:
-      hashicorp_vagrant_package_state:
+      vagrant_package_state:
         type: str
         description: State of the cask. Use 'latest' to upgrade an existing install.
         choices: ["present", "latest"]

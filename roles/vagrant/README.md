@@ -1,4 +1,4 @@
-# kpsinghchouhan.developer_roles.hashicorp_vagrant
+# kpsinghchouhan.developer_roles.vagrant
 
 Installs [HashiCorp Vagrant](https://developer.hashicorp.com/vagrant) on macOS.
 
@@ -30,7 +30,7 @@ does not install one.
 
 | Variable                          | Default     | Description                                                         |
 | --------------------------------- | ----------- | ------------------------------------------------------------------- |
-| `hashicorp_vagrant_package_state` | `"present"` | `present` or `latest`. Use `latest` to upgrade an existing install. |
+| `vagrant_package_state` | `"present"` | `present` or `latest`. Use `latest` to upgrade an existing install. |
 
 All variables are validated by `meta/argument_specs.yml`.
 
@@ -44,7 +44,7 @@ None.
 - name: Install developer tools
   hosts: workstations
   roles:
-    - role: kpsinghchouhan.developer_roles.hashicorp_vagrant
+    - role: kpsinghchouhan.developer_roles.vagrant
       when: ansible_facts['os_family'] == 'Darwin'
 ```
 
@@ -53,7 +53,7 @@ Run the playbook with `--ask-become-pass`, or keep `ansible_become_password` in 
 ## Role Idempotency
 
 True. A second run with the same variables reports no changes, unless
-`hashicorp_vagrant_package_state: latest` and a newer release is available. Check mode is supported.
+`vagrant_package_state: latest` and a newer release is available. Check mode is supported.
 
 ## Role Atomicity
 

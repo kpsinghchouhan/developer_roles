@@ -1,0 +1,5 @@
+---
+# vars file for kpsinghchouhan.developer_roles.vagrant
+
+# Vagrant cask name
+__vagrant_cask_name: vagrant
