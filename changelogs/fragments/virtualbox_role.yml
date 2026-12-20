@@ -1,3 +1,0 @@
----
-minor_changes:
-  - virtualbox - new role to install Oracle VirtualBox with a Homebrew cask on macOS.

@@ -1,3 +1,0 @@
----
-minor_changes:
-  - gh - new role to install GitHub CLI from GitHub's apt repository on Ubuntu or Homebrew on macOS.

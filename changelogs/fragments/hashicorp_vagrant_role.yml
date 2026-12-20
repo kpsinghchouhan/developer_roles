@@ -1,3 +1,0 @@
----
-minor_changes:
-  - hashicorp_vagrant - new role to install HashiCorp Vagrant with a Homebrew cask on macOS.
