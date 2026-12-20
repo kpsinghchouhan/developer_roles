@@ -1,3 +1,0 @@
----
-minor_changes:
-  - google_chrome - new role to install Google Chrome with a Homebrew cask on macOS.

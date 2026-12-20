@@ -1,3 +1,0 @@
----
-minor_changes:
-  - git - install git with apt on Ubuntu or Homebrew on macOS and manage the user's ``~/.gitconfig`` from a template.

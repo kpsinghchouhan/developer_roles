@@ -1,11 +1,69 @@
 objects:
-  role: {}
+  role:
+    adobe_acrobat_reader:
+      description: Install Adobe Acrobat Reader on macOS.
+      name: adobe_acrobat_reader
+      version_added: null
+    claude:
+      description: Install Claude Code, and Claude Desktop on macOS.
+      name: claude
+      version_added: null
+    gh:
+      description: Install GitHub CLI (gh).
+      name: gh
+      version_added: null
+    ghostty:
+      description: Install the Ghostty terminal on macOS and manage ~/.config/ghostty/config.
+      name: ghostty
+      version_added: null
+    git:
+      description: Install git and manage the connecting user's ~/.gitconfig.
+      name: git
+      version_added: null
+    google_chrome:
+      description: Install Google Chrome on macOS.
+      name: google_chrome
+      version_added: null
+    google_drive:
+      description: Install Google Drive for desktop on macOS.
+      name: google_drive
+      version_added: null
+    nerd_font:
+      description: Install Nerd Fonts on macOS.
+      name: nerd_font
+      version_added: null
+    notion:
+      description: Install the Notion desktop app on macOS.
+      name: notion
+      version_added: null
+    starship:
+      description: Install the starship prompt and manage ~/.config/starship.toml.
+      name: starship
+      version_added: null
+    vagrant:
+      description: Install HashiCorp Vagrant on macOS.
+      name: vagrant
+      version_added: null
+    virtualbox:
+      description: Install Oracle VirtualBox on macOS.
+      name: virtualbox
+      version_added: null
+    visual_studio_code:
+      description: Install Visual Studio Code on macOS.
+      name: visual_studio_code
+      version_added: null
+    zed:
+      description: Install the Zed editor on macOS.
+      name: zed
+      version_added: null
 plugins:
   become: {}
   cache: {}
   callback: {}
   cliconf: {}
   connection: {}
+  eda_event_filter: {}
+  eda_event_source: {}
   filter:
     sample_filter:
       description: A custom filter plugin for Ansible.
@@ -38,4 +96,4 @@ plugins:
       name: sample_test
       version_added: 1.0.0
   vars: {}
-version: 0.1.0
+version: 1.0.0

@@ -1,5 +1,0 @@
----
-breaking_changes:
-  - vagrant - rename the ``hashicorp_vagrant`` role to ``vagrant``. Use
-    ``kpsinghchouhan.developer_roles.vagrant`` and rename ``hashicorp_vagrant_package_state`` to
-    ``vagrant_package_state``. The ``hashicorp_vagrant_install`` tag is now ``vagrant_install``.
