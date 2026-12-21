@@ -18,6 +18,11 @@ argument_specs:
         type: str
         description: Name of the git package to install.
         default: "git"
+      git_config_home:
+        type: str
+        description:
+          - Home directory that gets .gitconfig.
+          - Defaults to the connecting user's HOME.
       git_config_mode:
         type: str
         description: File mode of .gitconfig.
@@ -29,6 +34,12 @@ argument_specs:
       git_user_email:
         type: str
         description: Value of user.email. Omitted when empty.
+        default: ""
+      git_user_signingkey:
+        type: str
+        description:
+          - Value of user.signingkey. Omitted when empty.
+          - A GPG key ID, an X.509 key, or an SSH public key or its path, to match O(git_gpg_format).
         default: ""
       git_core_editor:
         type: str
@@ -55,6 +66,13 @@ argument_specs:
         description: Value of push.default.
         choices: ["nothing", "current", "upstream", "tracking", "simple", "matching"]
         default: "simple"
+      git_push_autosetupremote:
+        type: str
+        description:
+          - Value of push.autoSetupRemote.
+          - When true, a push with no upstream sets it up as if with C(--set-upstream).
+        choices: ["true", "false"]
+        default: "true"
       git_init_default_branch:
         type: str
         description: Value of init.defaultBranch.
@@ -68,3 +86,24 @@ argument_specs:
         type: str
         description: Value of credential.helper for https://github.com and https://gist.github.com.
         default: "!gh auth git-credential"
+      git_gpg_format:
+        type: str
+        description: Value of gpg.format, the signature format used for signing.
+        choices: ["openpgp", "x509", "ssh"]
+        default: "ssh"
+      git_gpg_ssh_allowed_signers_file:
+        type: str
+        description:
+          - Value of gpg.ssh.allowedSignersFile. Omitted when empty.
+          - Path to the file of trusted SSH public keys used to verify SSH signatures.
+        default: ""
+      git_commit_gpgsign:
+        type: str
+        description: Value of commit.gpgsign. When true, all commits are signed.
+        choices: ["true", "false"]
+        default: "false"
+      git_tag_gpgsign:
+        type: str
+        description: Value of tag.gpgsign. When true, all annotated tags are signed.
+        choices: ["true", "false"]
+        default: "false"

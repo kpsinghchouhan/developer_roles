@@ -1,4 +1,9 @@
 ---
+- name: Gather the facts the role needs
+  ansible.builtin.setup:
+    gather_subset:
+      - min
+
 - name: Create a temporary home directory
   ansible.builtin.tempfile:
     state: directory
@@ -6,64 +11,75 @@
   register: __git_test_home
 
 - name: Run the tests
+  vars:
+    git_config_home: "{{ __git_test_home['path'] }}"
+    git_user_name: "Test User"
+    git_user_email: "test@example.com"
+    git_user_signingkey: "~/.ssh/id_ed25519.pub"
+    git_gpg_format: "ssh"
+    git_gpg_ssh_allowed_signers_file: "~/.ssh/allowed_signers"
+    git_commit_gpgsign: "true"
+    git_tag_gpgsign: "true"
   block:
     - name: Apply the git role
       ansible.builtin.include_role:
         name: kpsinghchouhan.developer_roles.git
-      vars:
-        git_install_package: false
-        git_config_home: "{{ __git_test_home['path'] }}"
-        git_user_name: "Test User"
-        git_user_email: "test@example.com"
-        git_aliases:
-          st: status
-        git_config_extra:
-          push:
-            autoSetupRemote: true
 
-    - name: Read the rendered .gitconfig
-      ansible.builtin.slurp:
-        src: "{{ __git_test_home['path'] }}/.gitconfig"
-      register: __git_test_config
+    # ansible.builtin.git only clones and updates repositories; it cannot report the version.
+    - name: Run git --version
+      ansible.builtin.command: git --version # noqa: command-instead-of-module
+      register: __git_test_version
+      changed_when: false
 
-    - name: Assert that .gitconfig has the expected content
+    - name: Assert that git is installed
       ansible.builtin.assert:
         that:
-          - "'Ansible managed' in __git_test_content"
-          - "'name = Test User' in __git_test_content"
-          - "'email = test@example.com' in __git_test_content"
-          - "'defaultBranch = main' in __git_test_content"
-          - "'rebase = false' in __git_test_content"
-          - "'st = status' in __git_test_content"
-          - "'autoSetupRemote = true' in __git_test_content"
-      vars:
-        __git_test_content: "{{ __git_test_config['content'] | b64decode }}"
+          - "__git_test_version['stdout'] is match('git version ')"
+
+    - name: Read the settings from the rendered .gitconfig
+      ansible.builtin.command:
+        argv:
+          - git
+          - config
+          - --file
+          - "{{ __git_test_home['path'] }}/.gitconfig"
+          - --list
+      register: __git_test_config
+      changed_when: false
+
+    - name: Assert that .gitconfig has the expected settings
+      ansible.builtin.assert:
+        that:
+          - "'user.name=Test User' in __git_test_config['stdout_lines']"
+          - "'user.email=test@example.com' in __git_test_config['stdout_lines']"
+          - "'user.signingkey=~/.ssh/id_ed25519.pub' in __git_test_config['stdout_lines']"
+          - "'init.defaultbranch=main' in __git_test_config['stdout_lines']"
+          - "'pull.rebase=false' in __git_test_config['stdout_lines']"
+          - "'push.autosetupremote=true' in __git_test_config['stdout_lines']"
+          - "'gpg.format=ssh' in __git_test_config['stdout_lines']"
+          - "'gpg.ssh.allowedsignersfile=~/.ssh/allowed_signers' in __git_test_config['stdout_lines']"
+          - "'commit.gpgsign=true' in __git_test_config['stdout_lines']"
+          - "'tag.gpgsign=true' in __git_test_config['stdout_lines']"
+
+    - name: Stat .gitconfig after the first run
+      ansible.builtin.stat:
+        path: "{{ __git_test_home['path'] }}/.gitconfig"
+      register: __git_test_stat_first
 
     - name: Apply the git role a second time
       ansible.builtin.include_role:
         name: kpsinghchouhan.developer_roles.git
-      vars:
-        git_install_package: false
-        git_config_home: "{{ __git_test_home['path'] }}"
-        git_user_name: "Test User"
-        git_user_email: "test@example.com"
-        git_aliases:
-          st: status
-        git_config_extra:
-          push:
-            autoSetupRemote: true
 
-    - name: Find backup files created by the second run
-      ansible.builtin.find:
-        paths: "{{ __git_test_home['path'] }}"
-        patterns: ".gitconfig.*"
-        hidden: true
-      register: __git_test_backups
+    - name: Stat .gitconfig after the second run
+      ansible.builtin.stat:
+        path: "{{ __git_test_home['path'] }}/.gitconfig"
+      register: __git_test_stat_second
 
-    - name: Assert that the second run changed nothing
+    - name: Assert that the second run did not rewrite .gitconfig
       ansible.builtin.assert:
         that:
-          - __git_test_backups['matched'] == 0
+          - __git_test_stat_second['stat']['checksum'] == __git_test_stat_first['stat']['checksum']
+          - __git_test_stat_second['stat']['mtime'] == __git_test_stat_first['stat']['mtime']
 
   always:
     - name: Remove the temporary home directory
