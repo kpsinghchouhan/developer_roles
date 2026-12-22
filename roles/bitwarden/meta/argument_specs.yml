@@ -1,0 +1,18 @@
+---
+# argument spec file for kpsinghchouhan.developer_roles.bitwarden
+
+argument_specs:
+  main:
+    short_description: Install the Bitwarden password manager desktop app on macOS.
+    description:
+      - Installs the Bitwarden password manager desktop app with a Homebrew cask on macOS. Other platforms are not supported.
+    author:
+      - Krishana Pal Singh Chouhan
+    options:
+      bitwarden_package_state:
+        type: str
+        description:
+          - State of the cask. Use 'latest' to upgrade an existing install through Homebrew.
+          - Bitwarden also updates itself, so 'present' is enough for most hosts.
+        choices: ["present", "latest"]
+        default: "present"
