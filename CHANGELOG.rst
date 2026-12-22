@@ -4,6 +4,20 @@ kpsinghchouhan developer\_roles Collection Release Notes
 
 .. contents:: Topics
 
+v1.0.1
+======
+
+Release Summary
+---------------
+
+This is the release of version 1.0.1 of the ``kpsinghchouhan.developer_roles``
+collection on 2026-12-22.'
+
+Minor Changes
+-------------
+
+- git - update .gitconfig file to add settings for commit and tag signing. Setup remote on push.
+
 v1.0.0
 ======
 

@@ -24,3 +24,14 @@ releases:
 
         '
     release_date: '2026-12-20'
+  1.0.1:
+    changes:
+      minor_changes:
+        - git - update .gitconfig file to add settings for commit and tag signing. Setup
+          remote on push.
+      release_summary: 'This is the release of version 1.0.1 of the ``kpsinghchouhan.developer_roles``
+
+        collection on 2026-12-22.''
+
+        '
+    release_date: '2026-12-22'

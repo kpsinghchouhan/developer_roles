@@ -2,36 +2,53 @@
 # defaults file for kpsinghchouhan.developer_roles.git
 
 # Git binary path
-git_bin_path: '/usr/bin/git'
+git_bin_path: "/usr/bin/git"
 
 # Git package name
 git_package_name: git
 
+# Home directory that gets .gitconfig
+git_config_home: "{{ ansible_facts['env']['HOME'] }}"
+
 # File mode of .gitconfig
-git_config_mode: '0644'
+git_config_mode: "0644"
 
 # [user] section
-git_user_name: ''
-git_user_email: ''
+git_user_name: ""
+git_user_email: ""
+git_user_signingkey: ""
 
 # [core] section
 git_core_editor: vim
 git_core_autocrlf: input
 
 # [help] section
-git_help_autocorrect: '1'
+git_help_autocorrect: "1"
 
 # [color] section
 git_color_ui: auto
 
 # [push] section
 git_push_default: simple
+git_push_autosetupremote: "true"
 
 # [init] section
 git_init_default_branch: main
 
 # [pull] section
-git_pull_rebase: 'false'
+git_pull_rebase: "false"
 
 # [credential] section
-git_credential_helper: '!gh auth git-credential'
+git_credential_helper: "!gh auth git-credential"
+
+# [gpg] section
+git_gpg_format: ssh
+
+# [gpg "ssh"] section
+git_gpg_ssh_allowed_signers_file: ""
+
+# [commit] section
+git_commit_gpgsign: "false"
+
+# [tag] section
+git_tag_gpgsign: "false"
