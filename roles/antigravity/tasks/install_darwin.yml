@@ -1,0 +1,13 @@
+---
+- name: Install Antigravity CLI cask with Homebrew
+  community.general.homebrew_cask:
+    name: "{{ __antigravity_cli_cask_name }}"
+    state: "{{ antigravity_cli_package_state }}"
+  become: false
+
+- name: Install Antigravity app cask with Homebrew
+  community.general.homebrew_cask:
+    name: "{{ __antigravity_app_cask_name }}"
+    state: "{{ antigravity_app_package_state }}"
+  become: false
+  when: antigravity_app_install | bool

@@ -1,0 +1,44 @@
+---
+- name: Install Antigravity CLI - Check for an existing Antigravity CLI
+  ansible.builtin.stat:
+    path: "{{ antigravity_cli_install_dir }}/{{ __antigravity_cli_binary_name }}"
+  register: __antigravity_cli_binary
+
+# The CLI updates itself after install, so the script only runs when agy is missing
+- name: Install Antigravity CLI with the official install script
+  when: not __antigravity_cli_binary['stat']['exists']
+  become: false
+  vars:
+    __antigravity_cli_script_dir: "{{ ansible_facts['env']['HOME'] }}/.cache/antigravity"
+    __antigravity_cli_script_path: "{{ __antigravity_cli_script_dir }}/install.sh"
+  block:
+    - name: Install Antigravity CLI - Create the install script directory
+      ansible.builtin.file:
+        path: "{{ __antigravity_cli_script_dir }}"
+        state: directory
+        mode: "0700"
+      register: __antigravity_cli_script_dir_result
+
+    - name: Install Antigravity CLI - Download the install script
+      ansible.builtin.get_url:
+        url: "{{ antigravity_cli_install_script_url }}"
+        dest: "{{ __antigravity_cli_script_path }}"
+        mode: "0700"
+      # In check mode the directory is not really created, so there is nowhere to download to
+      when: not (ansible_check_mode and __antigravity_cli_script_dir_result is changed)
+
+    # No package or module installs the CLI on Linux; the script verifies the download checksum
+    - name: Install Antigravity CLI - Run the install script
+      ansible.builtin.command:
+        argv:
+          - bash
+          - "{{ __antigravity_cli_script_path }}"
+          - --dir
+          - "{{ antigravity_cli_install_dir }}"
+        creates: "{{ antigravity_cli_install_dir }}/{{ __antigravity_cli_binary_name }}"
+
+  always:
+    - name: Install Antigravity CLI - Remove the install script
+      ansible.builtin.file:
+        path: "{{ __antigravity_cli_script_path }}"
+        state: absent
