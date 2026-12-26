@@ -4,6 +4,20 @@ kpsinghchouhan developer\_roles Collection Release Notes
 
 .. contents:: Topics
 
+v1.1.0
+======
+
+Release Summary
+---------------
+
+This is the release of version 1.1.0 of the ``kpsinghchouhan.developer_roles``
+collection on 2026-12-26.'
+
+Minor Changes
+-------------
+
+- bitwarden - new role to install Bitwarden on macOS.
+
 v1.0.1
 ======
 

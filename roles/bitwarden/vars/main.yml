@@ -1,0 +1,5 @@
+---
+# vars file for kpsinghchouhan.developer_roles.bitwarden
+
+# Bitwarden cask name
+__bitwarden_cask_name: bitwarden

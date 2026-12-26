@@ -1,0 +1,5 @@
+---
+# defaults file for kpsinghchouhan.developer_roles.bitwarden
+
+# Package state: 'present' or 'latest'
+bitwarden_package_state: present

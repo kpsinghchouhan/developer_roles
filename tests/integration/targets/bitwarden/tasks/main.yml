@@ -1,0 +1,39 @@
+---
+- name: Gather the facts the role needs
+  ansible.builtin.setup:
+    gather_subset:
+      - min
+
+- name: Test the role on macOS
+  when: ansible_facts['os_family'] == 'Darwin'
+  block:
+    - name: Apply the bitwarden role
+      ansible.builtin.include_role:
+        name: kpsinghchouhan.developer_roles.bitwarden
+
+    - name: Find the Bitwarden app
+      ansible.builtin.stat:
+        path: /Applications/Bitwarden.app
+      register: __bitwarden_test_app
+
+    - name: Assert that Bitwarden is installed
+      ansible.builtin.assert:
+        that:
+          - __bitwarden_test_app['stat']['exists']
+
+- name: Test the role on other platforms
+  when: ansible_facts['os_family'] != 'Darwin'
+  block:
+    - name: Apply the bitwarden role
+      ansible.builtin.include_role:
+        name: kpsinghchouhan.developer_roles.bitwarden
+
+    - name: Fail because the role did not fail
+      ansible.builtin.fail:
+        msg: The bitwarden role should fail on platforms other than macOS.
+
+  rescue:
+    - name: Assert that the role failed because the platform is not macOS
+      ansible.builtin.assert:
+        that:
+          - "'supports macOS only' in ansible_failed_result['msg']"

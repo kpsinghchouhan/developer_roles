@@ -4,6 +4,10 @@ objects:
       description: Install Adobe Acrobat Reader on macOS.
       name: adobe_acrobat_reader
       version_added: null
+    bitwarden:
+      description: Install the Bitwarden password manager desktop app on macOS.
+      name: bitwarden
+      version_added: null
     claude:
       description: Install Claude Code, and Claude Desktop on macOS.
       name: claude
@@ -96,4 +100,4 @@ plugins:
       name: sample_test
       version_added: 1.0.0
   vars: {}
-version: 1.0.1
+version: 1.1.0
