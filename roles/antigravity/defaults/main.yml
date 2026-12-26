@@ -1,0 +1,14 @@
+---
+# defaults file for kpsinghchouhan.developer_roles.antigravity
+
+# Antigravity CLI (macOS): Homebrew cask state, 'present' or 'latest'.
+# On Ubuntu the CLI updates itself, so this has no effect there.
+antigravity_cli_package_state: present
+
+# Antigravity CLI (Ubuntu): official install script and the directory it installs agy into
+antigravity_cli_install_script_url: "https://antigravity.google/cli/install.sh"
+antigravity_cli_install_dir: "{{ ansible_facts['env']['HOME'] }}/.local/bin"
+
+# Antigravity app (macOS)
+antigravity_app_install: true
+antigravity_app_package_state: present
