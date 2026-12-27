@@ -1,0 +1,34 @@
+---
+- name: Gather the facts the role needs
+  ansible.builtin.setup:
+    gather_subset:
+      - min
+
+- name: Apply the rex role
+  ansible.builtin.include_role:
+    name: kpsinghchouhan.developer_roles.rex
+
+- name: Run rex version
+  ansible.builtin.command: rex version
+  register: __rex_test_version
+  changed_when: false
+
+# The unrelated (R)?ex package has no 'commit:' line in its output
+- name: Assert that Rex is installed
+  ansible.builtin.assert:
+    that:
+      - __rex_test_version['stdout'] is match('rex \d+\.\d+\.\d+')
+      - __rex_test_version['stdout'] is search('commit:')
+
+- name: Check the Rex client on macOS
+  when: ansible_facts['os_family'] == 'Darwin'
+  block:
+    - name: Find the Rex app
+      ansible.builtin.stat:
+        path: /Applications/Rex.app
+      register: __rex_test_app
+
+    - name: Assert that the Rex app is installed
+      ansible.builtin.assert:
+        that:
+          - __rex_test_app['stat']['exists']

@@ -1,0 +1,46 @@
+---
+# argument spec file for kpsinghchouhan.developer_roles.rex
+
+argument_specs:
+  main:
+    short_description: Install Rex server on Ubuntu and the Rex client on macOS.
+    description:
+      - Installs Rex server from the Rex apt repository on Ubuntu.
+      - Installs the Rex client app with a Homebrew cask on macOS.
+    author:
+      - Krishana Pal Singh Chouhan
+    options:
+      rex_server_package_state:
+        type: str
+        description: State of the Rex server package. Use 'latest' to upgrade an existing install. Ubuntu only.
+        choices: ["present", "latest"]
+        default: "present"
+      rex_apt_keyring_url:
+        type: str
+        description: URL of the Rex apt archive keyring. Ubuntu only.
+        default: "https://pkgs.superlogical.com/rex/keys/rex-archive-keyring.gpg"
+      rex_apt_repo_url:
+        type: str
+        description:
+          - URL of the Rex apt repository. Ubuntu only.
+          - The rex package is pinned to the host name in this URL.
+        default: "https://pkgs.superlogical.com/rex/apt"
+      rex_apt_repo_name:
+        type: str
+        description:
+          - Name of the apt repository. Ubuntu only.
+          - Names the source file /etc/apt/sources.list.d/<name>.sources, the keyring /etc/apt/keyrings/<name>.gpg
+            and the pin file /etc/apt/preferences.d/<name>.
+        default: "rex"
+      rex_apt_repo_channel:
+        type: str
+        description: Release channel, used as the suite of the Rex apt repository. Ubuntu only.
+        choices: ["stable", "preview", "snapshot"]
+        default: "stable"
+      rex_client_package_state:
+        type: str
+        description:
+          - State of the Rex client cask. Use 'latest' to upgrade an existing install through Homebrew. macOS only.
+          - The app also updates itself, so 'present' is enough for most hosts.
+        choices: ["present", "latest"]
+        default: "present"

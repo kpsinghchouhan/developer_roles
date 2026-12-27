@@ -1,0 +1,14 @@
+---
+# defaults file for kpsinghchouhan.developer_roles.rex
+
+# Rex server (Ubuntu): package state, 'present' or 'latest'
+rex_server_package_state: present
+
+# Rex apt repository (Ubuntu)
+rex_apt_keyring_url: "https://pkgs.superlogical.com/rex/keys/rex-archive-keyring.gpg"
+rex_apt_repo_url: "https://pkgs.superlogical.com/rex/apt"
+rex_apt_repo_name: "rex"
+rex_apt_repo_channel: stable
+
+# Rex client (macOS): Homebrew cask state, 'present' or 'latest'
+rex_client_package_state: present

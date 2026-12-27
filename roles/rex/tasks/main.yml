@@ -1,0 +1,12 @@
+---
+# tasks file for kpsinghchouhan.developer_roles.rex
+
+- name: "Install Rex for {{ ansible_facts['os_family'] }}"
+  ansible.builtin.include_tasks:
+    file: "install_{{ ansible_facts['os_family'] | lower }}.yml"
+    apply:
+      tags:
+        - install
+        - rex_install
+  tags:
+    - always

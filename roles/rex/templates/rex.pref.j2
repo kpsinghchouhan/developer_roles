@@ -1,0 +1,9 @@
+{{ ansible_managed | comment }}
+
+Package: {{ __rex_server_package_name }}
+Pin: origin {{ rex_apt_repo_url | ansible.builtin.urlsplit('hostname') }}
+Pin-Priority: 1001
+
+Package: {{ __rex_server_package_name }}
+Pin: release *
+Pin-Priority: -1
