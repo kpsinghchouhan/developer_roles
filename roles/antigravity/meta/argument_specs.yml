@@ -1,0 +1,37 @@
+---
+# argument spec file for kpsinghchouhan.developer_roles.antigravity
+
+argument_specs:
+  main:
+    short_description: Install Antigravity CLI, and the Antigravity app on macOS.
+    description:
+      - Installs Antigravity CLI (agy) with the official install script on Ubuntu or with Homebrew on macOS.
+      - Installs the Antigravity app with Homebrew on macOS.
+    author:
+      - Krishana Pal Singh Chouhan
+    options:
+      antigravity_cli_package_state:
+        type: str
+        description:
+          - State of the Antigravity CLI cask. Use 'latest' to upgrade an existing install. macOS only.
+          - On Ubuntu the CLI updates itself in the background.
+        choices: ["present", "latest"]
+        default: "present"
+      antigravity_cli_install_script_url:
+        type: str
+        description: URL of the official Antigravity CLI install script. Ubuntu only.
+        default: "https://antigravity.google/cli/install.sh"
+      antigravity_cli_install_dir:
+        type: str
+        description:
+          - Directory the install script puts the agy binary in. Ubuntu only.
+          - Defaults to ~/.local/bin of the connecting user.
+      antigravity_app_install:
+        type: bool
+        description: Whether to install the Antigravity app. macOS only.
+        default: true
+      antigravity_app_package_state:
+        type: str
+        description: State of the Antigravity app cask. Use 'latest' to upgrade an existing install. macOS only.
+        choices: ["present", "latest"]
+        default: "present"

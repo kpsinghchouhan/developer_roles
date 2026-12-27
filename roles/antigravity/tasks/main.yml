@@ -1,0 +1,12 @@
+---
+# tasks file for kpsinghchouhan.developer_roles.antigravity
+
+- name: "Install Antigravity for {{ ansible_facts['os_family'] }}"
+  ansible.builtin.include_tasks:
+    file: "install_{{ ansible_facts['os_family'] | lower }}.yml"
+    apply:
+      tags:
+        - install
+        - antigravity_install
+  tags:
+    - always

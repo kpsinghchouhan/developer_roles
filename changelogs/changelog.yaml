@@ -43,3 +43,14 @@ releases:
 
         collection on 2026-12-26.'''
     release_date: '2026-12-26'
+  1.2.0:
+    changes:
+      minor_changes:
+        - antigravity - new role to install Antigravity CLI on Ubuntu and macOS, and
+          the Antigravity app on macOS.
+      release_summary: 'This is the release of version 1.2.0 of the ``kpsinghchouhan.developer_roles``
+
+        collection on 2026-12-26.''
+
+        '
+    release_date: '2026-12-26'

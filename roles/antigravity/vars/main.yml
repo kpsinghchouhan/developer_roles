@@ -1,0 +1,9 @@
+---
+# vars file for kpsinghchouhan.developer_roles.antigravity
+
+# Antigravity CLI binary name, as installed by the install script (Ubuntu)
+__antigravity_cli_binary_name: "agy"
+
+# Antigravity Homebrew casks (macOS)
+__antigravity_cli_cask_name: "antigravity-cli"
+__antigravity_app_cask_name: "antigravity"

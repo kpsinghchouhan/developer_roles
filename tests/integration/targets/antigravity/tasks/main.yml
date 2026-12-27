@@ -1,0 +1,37 @@
+---
+- name: Gather the facts the role needs
+  ansible.builtin.setup:
+    gather_subset:
+      - min
+
+- name: Apply the antigravity role
+  ansible.builtin.include_role:
+    name: kpsinghchouhan.developer_roles.antigravity
+
+- name: Run agy --version
+  ansible.builtin.command:
+    argv:
+      - "{{ 'agy' if ansible_facts['os_family'] == 'Darwin' else ansible_facts['env']['HOME'] ~ '/.local/bin/agy' }}"
+      - --version
+  register: __antigravity_test_version
+  changed_when: false
+
+- name: Assert that Antigravity CLI is installed
+  ansible.builtin.assert:
+    that:
+      - __antigravity_test_version['stdout'] is search('\d+\.\d+\.\d+')
+
+- name: Check the Antigravity app on macOS
+  when:
+    - ansible_facts['os_family'] == 'Darwin'
+    - antigravity_app_install | default(true) | bool
+  block:
+    - name: Find the Antigravity app
+      ansible.builtin.stat:
+        path: /Applications/Antigravity.app
+      register: __antigravity_test_app
+
+    - name: Assert that the Antigravity app is installed
+      ansible.builtin.assert:
+        that:
+          - __antigravity_test_app['stat']['exists']
