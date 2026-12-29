@@ -1,0 +1,11 @@
+---
+# vars file for kpsinghchouhan.developer_roles.rex
+
+# Rex server package name (Ubuntu)
+__rex_server_package_name: "rex"
+
+# Maintainer of the Rex package. Ubuntu's own rex package is (R)?ex, an unrelated Perl tool.
+__rex_server_package_maintainer: "Superlogical"
+
+# Rex client Homebrew cask (macOS)
+__rex_client_cask_name: "rex-app"
