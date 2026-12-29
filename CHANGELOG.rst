@@ -4,6 +4,20 @@ kpsinghchouhan developer\_roles Collection Release Notes
 
 .. contents:: Topics
 
+v1.3.0
+======
+
+Release Summary
+---------------
+
+This is the release of version 1.3.0 of the ``kpsinghchouhan.developer_roles``
+collection on 2026-12-29.'
+
+Minor Changes
+-------------
+
+- rex - new role to install Rex server on Ubuntu and the Rex client on macOS.
+
 v1.2.0
 ======
 

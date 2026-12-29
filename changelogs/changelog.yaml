@@ -54,3 +54,13 @@ releases:
 
         '
     release_date: '2026-12-26'
+  1.3.0:
+    changes:
+      minor_changes:
+        - rex - new role to install Rex server on Ubuntu and the Rex client on macOS.
+      release_summary: 'This is the release of version 1.3.0 of the ``kpsinghchouhan.developer_roles``
+
+        collection on 2026-12-29.''
+
+        '
+    release_date: '2026-12-29'
