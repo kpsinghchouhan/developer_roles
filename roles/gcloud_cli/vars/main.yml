@@ -1,0 +1,8 @@
+---
+# vars file for kpsinghchouhan.developer_roles.gcloud_cli
+
+# Google Cloud CLI apt package name (Ubuntu)
+__gcloud_cli_package_name: "google-cloud-cli"
+
+# Google Cloud CLI Homebrew cask name (macOS)
+__gcloud_cli_cask_name: "gcloud-cli"

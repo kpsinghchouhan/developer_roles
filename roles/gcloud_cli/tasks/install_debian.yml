@@ -1,0 +1,23 @@
+---
+- name: Install Google Cloud CLI from the Google Cloud apt repository
+  become: true
+  block:
+    - name: Install Debian - Add the Google Cloud CLI apt repository
+      ansible.builtin.deb822_repository:
+        name: "{{ gcloud_cli_apt_repo_name }}"
+        state: present
+        types: deb
+        uris: "{{ gcloud_cli_apt_repo_url }}"
+        suites: "{{ gcloud_cli_apt_repo_channel }}"
+        components:
+          - main
+        signed_by: "{{ gcloud_cli_apt_keyring_url }}"
+      register: __gcloud_cli_apt_repo
+
+    - name: Install Debian - Install Google Cloud CLI package
+      ansible.builtin.apt:
+        name: "{{ __gcloud_cli_package_name }}"
+        state: "{{ gcloud_cli_package_state }}"
+        update_cache: true
+      # In check mode the repository is not really added, so the package is not found yet
+      when: not (ansible_check_mode and __gcloud_cli_apt_repo is changed)

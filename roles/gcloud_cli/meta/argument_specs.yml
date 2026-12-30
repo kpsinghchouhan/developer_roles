@@ -1,0 +1,37 @@
+---
+# argument spec file for kpsinghchouhan.developer_roles.gcloud_cli
+
+argument_specs:
+  main:
+    short_description: Install Google Cloud CLI (gcloud).
+    description:
+      - Installs google-cloud-cli from the Google Cloud apt repository on Ubuntu.
+      - Installs the gcloud-cli Homebrew cask on macOS.
+    author:
+      - Krishana Pal Singh Chouhan
+    options:
+      gcloud_cli_package_state:
+        type: str
+        description: State of the Google Cloud CLI package or cask. Use 'latest' to upgrade an existing install.
+        choices: ["present", "latest"]
+        default: "present"
+      gcloud_cli_apt_keyring_url:
+        type: str
+        description: URL of the Google Cloud apt archive signing key. Ubuntu only.
+        default: "https://packages.cloud.google.com/apt/doc/apt-key.gpg"
+      gcloud_cli_apt_repo_url:
+        type: str
+        description: URL of the Google Cloud apt repository. Ubuntu only.
+        default: "https://packages.cloud.google.com/apt"
+      gcloud_cli_apt_repo_name:
+        type: str
+        description:
+          - Name of the apt repository. Ubuntu only.
+          - >-
+            Names the source file /etc/apt/sources.list.d/<name>.sources and the signing key
+            /etc/apt/keyrings/<name>.asc (or .gpg if binary).
+        default: "google-cloud-cli"
+      gcloud_cli_apt_repo_channel:
+        type: str
+        description: Suite of the Google Cloud apt repository. Ubuntu only.
+        default: "cloud-sdk"
