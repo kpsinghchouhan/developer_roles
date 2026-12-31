@@ -16,6 +16,10 @@ objects:
       description: Install Claude Code, and Claude Desktop on macOS.
       name: claude
       version_added: null
+    gcloud_cli:
+      description: Install Google Cloud CLI (gcloud).
+      name: gcloud_cli
+      version_added: null
     gh:
       description: Install GitHub CLI (gh).
       name: gh
@@ -108,4 +112,4 @@ plugins:
       name: sample_test
       version_added: 1.0.0
   vars: {}
-version: 1.3.0
+version: 1.4.0

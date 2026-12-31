@@ -64,3 +64,13 @@ releases:
 
         '
     release_date: '2026-12-29'
+  1.4.0:
+    changes:
+      minor_changes:
+        - gcloud_cli - new role to install Google Cloud CLI (gcloud) on Ubuntu and macOS.
+      release_summary: 'This is the release of version 1.4.0 of the ``kpsinghchouhan.developer_roles``
+
+        collection on 2026-12-30.''
+
+        '
+    release_date: '2026-12-30'

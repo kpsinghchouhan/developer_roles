@@ -4,6 +4,20 @@ kpsinghchouhan developer\_roles Collection Release Notes
 
 .. contents:: Topics
 
+v1.4.0
+======
+
+Release Summary
+---------------
+
+This is the release of version 1.4.0 of the ``kpsinghchouhan.developer_roles``
+collection on 2026-12-30.'
+
+Minor Changes
+-------------
+
+- gcloud_cli - new role to install Google Cloud CLI (gcloud) on Ubuntu and macOS.
+
 v1.3.0
 ======
 

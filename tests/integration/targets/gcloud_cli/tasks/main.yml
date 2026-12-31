@@ -1,0 +1,22 @@
+---
+- name: Gather the facts the role needs
+  ansible.builtin.setup:
+    gather_subset:
+      - min
+
+- name: Apply the gcloud_cli role
+  ansible.builtin.include_role:
+    name: kpsinghchouhan.developer_roles.gcloud_cli
+
+- name: Run gcloud version
+  ansible.builtin.command:
+    argv:
+      - gcloud
+      - version
+  register: __gcloud_cli_test_version
+  changed_when: false
+
+- name: Assert that Google Cloud CLI is installed
+  ansible.builtin.assert:
+    that:
+      - __gcloud_cli_test_version['stdout'] is search('Google Cloud SDK \d+\.\d+\.\d+')

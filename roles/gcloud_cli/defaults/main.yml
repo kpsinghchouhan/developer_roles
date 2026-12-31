@@ -1,0 +1,11 @@
+---
+# defaults file for kpsinghchouhan.developer_roles.gcloud_cli
+
+# Package state: 'present' or 'latest'
+gcloud_cli_package_state: present
+
+# Google Cloud CLI apt repository (Ubuntu)
+gcloud_cli_apt_keyring_url: "https://packages.cloud.google.com/apt/doc/apt-key.gpg"
+gcloud_cli_apt_repo_url: "https://packages.cloud.google.com/apt"
+gcloud_cli_apt_repo_name: "google-cloud-cli"
+gcloud_cli_apt_repo_channel: "cloud-sdk"
